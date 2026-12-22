@@ -10,8 +10,8 @@
 module.exports = {
   BUNDLED_CLIENT_ID: '',
   BUNDLED_CLIENT_SECRET: '',
-  SITE_URL: 'https://jraltdinc.us',
-  PRIVACY_URL: 'https://jraltdinc.us/privacy.html',
-  TERMS_URL: 'https://jraltdinc.us/terms.html',
+  SITE_URL: 'https://maildesk.jraltdinc.us',
+  PRIVACY_URL: 'https://maildesk.jraltdinc.us/privacy.html',
+  TERMS_URL: 'https://maildesk.jraltdinc.us/terms.html',
   SUPPORT_EMAIL: 'admin@jraltdinc.us',
 };

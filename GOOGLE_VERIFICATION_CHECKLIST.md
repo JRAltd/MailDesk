@@ -4,29 +4,23 @@ This checklist walks through everything needed to move **MailDesk** from Google 
 
 ---
 
-## 1. Host the Website (`docs/`) on `https://jraltdinc.us`
+## 1. Host the Website (`docs/`) on `https://maildesk.jraltdinc.us`
 
-The static website in `docs/` (`index.html`, `privacy.html`, `terms.html`, `styles.css`, `assets/icon.png`, `CNAME`) is ready to deploy on **GitHub Pages**, **Cloudflare Pages**, or your existing web host at `https://jraltdinc.us`.
+The static website in `docs/` (`index.html`, `privacy.html`, `terms.html`, `styles.css`, `assets/icon.png`, `CNAME`) is deployed via GitHub Pages from `main` → `/docs`.
 
-### Option A: GitHub Pages (Fastest)
-1. Push this Git repository to GitHub (e.g., `JRAltd/MailDesk`).
-2. In the GitHub repo: **Settings → Pages → Build and deployment**:
-   - Source: **Deploy from a branch**
-   - Branch: `main`, Folder: `/docs` → **Save**.
-3. At your DNS provider for `jraltdinc.us`, point the apex domain (`@`) to GitHub Pages A records (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`).
-4. Back in GitHub Pages settings, confirm **Custom domain** is `jraltdinc.us` and check **Enforce HTTPS**.
-
-### Option B: Cloudflare Pages / Existing Host
-1. Upload the files inside `docs/` to your web root for `https://jraltdinc.us` (or connect this repo in Cloudflare Pages with output directory `docs`).
-2. Confirm `https://jraltdinc.us`, `https://jraltdinc.us/privacy.html`, and `https://jraltdinc.us/terms.html` load over HTTPS.
+### DNS Setup in Cloudflare
+Add a `CNAME` record for `jraltdinc.us`:
+- **Type:** `CNAME`
+- **Name:** `maildesk`
+- **Target:** `jraltd.github.io`
+- **Proxy status:** DNS only (grey cloud — allows GitHub Pages to provision HTTPS cleanly)
 
 ---
 
 ## 2. Verify Domain Ownership in Google Search Console
 
 1. Open [Google Search Console](https://search.google.com/search-console) signed into the **same Google account** that owns your Google Cloud project.
-2. Add property `jraltdinc.us` (Domain property via DNS TXT record) or `https://jraltdinc.us` (URL prefix).
-3. Confirm it shows **Ownership verified**.
+2. Confirm your existing `jraltdinc.us` Domain property shows **Ownership verified** (this covers `maildesk.jraltdinc.us` automatically).
 
 ---
 
@@ -38,9 +32,9 @@ Open [Google Auth Platform](https://console.cloud.google.com/auth/overview) in y
    - App name: `MailDesk`
    - User support email: `admin@jraltdinc.us`
    - App logo: upload `assets/icon.png`
-   - Application home page: `https://jraltdinc.us`
-   - Application privacy policy link: `https://jraltdinc.us/privacy.html`
-   - Application terms of service link: `https://jraltdinc.us/terms.html`
+   - Application home page: `https://maildesk.jraltdinc.us`
+   - Application privacy policy link: `https://maildesk.jraltdinc.us/privacy.html`
+   - Application terms of service link: `https://maildesk.jraltdinc.us/terms.html`
    - Authorized domain: `jraltdinc.us`
    - Developer contact email: `admin@jraltdinc.us`
 2. **Data Access (Scopes)**:
