@@ -1,0 +1,22 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+out/
+
+# Logs & temporary files
+*.log
+npm-debug.log*
+smoke-*.log
+pack-*.log
+
+# Local secrets & Google OAuth JSON files (NEVER commit!)
+.env
+.env.*
+credentials.json
+client_secret*.json
+*oauth*.json
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+desktop.ini

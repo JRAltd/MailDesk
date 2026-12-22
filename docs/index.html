@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MailDesk — Desktop Gmail Client for Windows</title>
+  <meta name="description" content="MailDesk is a private, local-first desktop Gmail client for Windows with multi-account support, system tray integration, unread taskbar badges, and customizable themes." />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a href="index.html" class="brand">
+        <img src="assets/icon.png" alt="MailDesk logo" />
+        <span>MailDesk</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Overview</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="mailto:admin@jraltdinc.us">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <span class="pill-tag">Desktop Gmail Client for Windows &middot; Official Gmail API</span>
+        <h1>A fast, private Windows desktop experience for Gmail.</h1>
+        <p>
+          MailDesk connects directly from your Windows PC to Google's official Gmail API using secure system-browser OAuth 2.0 — with a multi-account sidebar, system tray, taskbar unread badges, and customizable themes.
+        </p>
+        <div class="hero-actions">
+          <a href="#features" class="btn btn-primary">Explore Features</a>
+          <a href="privacy.html" class="btn btn-secondary">Read Privacy Policy</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="wrap">
+        <h2 class="section-title">Designed for Daily Email on Windows</h2>
+        <p class="section-lead">
+          Everything you rely on in Gmail, packaged in a dedicated desktop app that stays neatly in your system tray.
+        </p>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>Multi-Account Sidebar</h3>
+            <p>Connect multiple Gmail accounts side by side with isolated sessions, synced profile avatars, per-account unread counts, and instant keyboard switching (<code>Ctrl+1..9</code>).</p>
+          </div>
+          <div class="card">
+            <h3>System Tray &amp; Taskbar Badges</h3>
+            <p>Minimize or close MailDesk to the Windows system tray, receive native desktop notifications for new mail, and see live unread counts right on your Windows taskbar icon.</p>
+          </div>
+          <div class="card">
+            <h3>Familiar Gmail Workflow</h3>
+            <p>Browse Primary, Promotions, Social, and Updates tabs, search with full Gmail operators, read HTML conversations safely, download attachments, and compose or reply from a floating composer.</p>
+          </div>
+          <div class="card">
+            <h3>8 Custom Theme Styles</h3>
+            <p>Personalize your inbox with Gmail Classic, Midnight Slate, Ocean Breeze, Forest Pine, Sunset Coral, Royal Amethyst, Nordic Frost, or High Contrast — plus Light/Dark mode, custom accents, and density controls.</p>
+          </div>
+          <div class="card">
+            <h3>Official Google OAuth 2.0</h3>
+            <p>Signs in through your default Chrome or Edge browser with PKCE and loopback redirects, supporting full 2-Step Verification, Google Prompts, and Passkeys.</p>
+          </div>
+          <div class="card">
+            <h3>100% Local &amp; Private</h3>
+            <p>MailDesk has no external backend server. Your emails communicate directly between your Windows PC and Google's APIs, and OAuth tokens are encrypted locally with Windows DPAPI.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="highlight-box">
+          <h3>How MailDesk Uses Google APIs</h3>
+          <p>
+            MailDesk requests the <code>https://www.googleapis.com/auth/gmail.modify</code> scope along with basic account identity scopes (<code>openid</code>, <code>email</code>, <code>profile</code>) solely to display your inbox, search messages, organize labels/archive/trash, and draft or send emails directly from your local Windows desktop application. MailDesk never transmits your email data to JRALTD Inc. or any third-party server, never serves ads, and never trains AI/ML models on your data.
+          </p>
+          <p style="margin-top: 10px;">
+            <a href="privacy.html">View the full MailDesk Privacy Policy &rarr;</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        &copy; 2026 JRALTD Inc. MailDesk is an independent desktop application and is not affiliated with or endorsed by Google LLC.
+      </div>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="mailto:admin@jraltdinc.us">admin@jraltdinc.us</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

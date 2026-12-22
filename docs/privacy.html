@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — MailDesk</title>
+  <meta name="description" content="MailDesk Privacy Policy and Google API Services User Data Policy Limited Use disclosure." />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a href="index.html" class="brand">
+        <img src="assets/icon.png" alt="MailDesk logo" />
+        <span>MailDesk</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Overview</a>
+        <a href="privacy.html" class="active">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="mailto:admin@jraltdinc.us">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article class="doc-wrap">
+      <h1>Privacy Policy</h1>
+      <div class="doc-meta">
+        <strong>Application:</strong> MailDesk (Windows Desktop Email Client)<br />
+        <strong>Publisher:</strong> JRALTD Inc. (<a href="https://jraltdinc.us">jraltdinc.us</a>)<br />
+        <strong>Effective Date:</strong> December 22, 2026 &middot; <strong>Contact:</strong> <a href="mailto:admin@jraltdinc.us">admin@jraltdinc.us</a>
+      </div>
+
+      <p>
+        JRALTD Inc. ("we", "our", or "us") built <strong>MailDesk</strong> as a local-first desktop Gmail client for Windows. This Privacy Policy explains what Google user data MailDesk accesses, how that data is used and protected, and how you can revoke access or delete your data at any time.
+      </p>
+
+      <div class="highlight-box">
+        <h3>Google API Services User Data Policy — Limited Use Disclosure</h3>
+        <p>
+          MailDesk's use and transfer to any other app of information received from Google APIs will adhere to the
+          <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>,
+          including the Limited Use requirements.
+        </p>
+      </div>
+
+      <h2>1. Zero Backend Servers — 100% Local Processing</h2>
+      <p>
+        MailDesk operates entirely on your local Windows computer. JRALTD Inc. does <strong>not</strong> operate any backend server, cloud database, proxy, analytics service, or telemetry pipeline that receives, stores, or inspects your emails, attachments, contacts, or OAuth tokens. All network requests go directly between your Windows device and Google's official API endpoints (<code>oauth2.googleapis.com</code> and <code>gmail.googleapis.com</code>) over encrypted HTTPS.
+      </p>
+
+      <h2>2. Google User Data We Access</h2>
+      <p>
+        When you choose to connect a Gmail account to MailDesk via Google OAuth 2.0 in your system browser, MailDesk requests only the minimum scopes needed to function as an email client:
+      </p>
+
+      <table class="scope-table">
+        <thead>
+          <tr>
+            <th>Google OAuth Scope</th>
+            <th>Purpose in MailDesk</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>openid</code>, <code>email</code>, <code>profile</code></td>
+            <td>Displays your connected Gmail address, display name, and profile avatar in the multi-account sidebar and outgoing message headers.</td>
+          </tr>
+          <tr>
+            <td><code>https://www.googleapis.com/auth/gmail.modify</code></td>
+            <td>Enables core desktop email functionality: listing and reading your messages and threads, searching mail, checking unread counts for taskbar/tray badges and desktop notifications, downloading attachments you click to save, archiving/starring/marking read or unread, moving messages to Trash, saving drafts, and sending emails or replies you compose.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>3. How We Use Your Data</h2>
+      <p>MailDesk uses your Google account data strictly to provide user-facing email client features on your device:</p>
+      <ul>
+        <li>Displaying your inbox, folders, custom labels, conversations, and attachments inside the MailDesk window.</li>
+        <li>Executing actions you explicitly initiate (such as composing, replying, archiving, starring, deleting, or searching).</li>
+        <li>Polling your Inbox unread count locally in the background to update the Windows taskbar badge, system tray icon, and local Windows notifications.</li>
+      </ul>
+
+      <h2>4. Strict Prohibitions (What We Never Do)</h2>
+      <ul>
+        <li>We <strong>never</strong> sell, rent, or share your Google user data or email content with third parties.</li>
+        <li>We <strong>never</strong> use your Google user data for advertising, marketing, or behavioral profiling.</li>
+        <li>We <strong>never</strong> use your Google user data to train, fine-tune, or improve generalized artificial intelligence (AI) or machine learning (ML) models.</li>
+        <li>No human at JRALTD Inc. ever reads or has access to your Gmail messages or OAuth tokens.</li>
+      </ul>
+
+      <h2>5. Local Data Storage &amp; Security</h2>
+      <ul>
+        <li><strong>Encrypted Token Storage:</strong> OAuth access tokens, refresh tokens, and client credentials are stored locally in your Windows user profile folder (<code>%APPDATA%\maildesk\maildesk-config.json</code>) and encrypted at rest using Electron's <code>safeStorage</code> API backed by <strong>Windows DPAPI</strong> (Data Protection API), tied to your Windows user account.</li>
+        <li><strong>No Permanent Email Database:</strong> MailDesk fetches conversations directly from the Gmail API in memory for display and does not export or upload your mailbox to any external server.</li>
+        <li><strong>Safe Email Rendering:</strong> HTML emails are rendered inside sandboxed iframes without script execution, and external links open in your default Windows web browser.</li>
+        <li><strong>Official System-Browser Authentication:</strong> MailDesk uses Google's recommended OAuth 2.0 loopback flow with PKCE (Proof Key for Code Exchange) in your default browser rather than embedding Google login forms.</li>
+      </ul>
+
+      <h2>6. Data Retention, Deletion &amp; Revoking Access</h2>
+      <p>You remain in full control of your data at all times:</p>
+      <ul>
+        <li><strong>Sign Out or Remove an Account:</strong> Right-click any account icon in MailDesk's sidebar and select <em>Sign Out of This Account</em> or <em>Remove Account</em> to immediately erase its locally stored encrypted tokens and profile metadata.</li>
+        <li><strong>Uninstall / Delete All Local Data:</strong> Uninstalling MailDesk and deleting the local folder <code>%APPDATA%\maildesk</code> removes all configuration and cached tokens from your PC.</li>
+        <li><strong>Revoke Google Access:</strong> You can revoke MailDesk's access to your Google account at any time from your Google Account permissions page at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">https://myaccount.google.com/permissions</a>.</li>
+      </ul>
+
+      <h2>7. Children's Privacy</h2>
+      <p>
+        MailDesk is not directed to children under the age of 13, and we do not knowingly collect personal information from children.
+      </p>
+
+      <h2>8. Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy from time to time to reflect changes in MailDesk or applicable regulations. Any updates will be posted on this page with an updated effective date.
+      </p>
+
+      <h2>9. Contact Us</h2>
+      <p>
+        If you have questions about this Privacy Policy or how MailDesk handles data, please contact JRALTD Inc. at
+        <a href="mailto:admin@jraltdinc.us">admin@jraltdinc.us</a>.
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>&copy; 2026 JRALTD Inc.</div>
+      <div class="footer-links">
+        <a href="index.html">Overview</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="mailto:admin@jraltdinc.us">admin@jraltdinc.us</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; frame-src blob: data:;" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MailDesk</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Far-Left Multi-Account Sidebar -->
+    <aside id="account-rail" class="account-rail">
+      <div id="rail-expanded" class="rail-expanded">
+        <div class="brand-slot" title="MailDesk">
+          <img src="../assets/icon.png" alt="MailDesk" class="brand-logo" />
+        </div>
+        <div class="rail-divider"></div>
+        <nav id="account-list" class="account-list" aria-label="Gmail accounts"></nav>
+        <button id="add-account-btn" class="rail-btn add-account-btn" title="Add Gmail Account (Ctrl+Shift+N)" aria-label="Add Gmail Account">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="flex-spacer"></div>
+        <div class="rail-bottom">
+          <button id="rail-settings-btn" class="rail-btn" title="Settings (Ctrl+,)" aria-label="Settings">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+          <button id="rail-collapse-btn" class="rail-btn" title="Collapse Account Rail (Ctrl+Shift+B)" aria-label="Collapse">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="rail-collapsed" class="rail-collapsed hidden">
+        <button id="rail-expand-btn" class="expand-strip-btn" title="Expand Account Rail (Ctrl+Shift+B)">
+          <span id="collapsed-unread-dot" class="collapsed-dot hidden"></span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <!-- Top Gmail-style Header / Search Bar -->
+      <header class="topbar">
+        <div class="topbar-brand">
+          <span class="topbar-title">MailDesk</span>
+          <span id="active-account-chip" class="account-chip">Personal</span>
+        </div>
+
+        <form id="search-form" class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="search-input" type="text" placeholder="Search mail (e.g. from:alice has:attachment)" autocomplete="off" />
+          <button id="search-clear-btn" type="button" class="icon-btn-sm hidden" title="Clear search" aria-label="Clear search">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </form>
+
+        <div class="topbar-actions">
+          <button id="refresh-btn" class="icon-btn" title="Check for new mail (Ctrl+R)" aria-label="Refresh">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+          </button>
+          <button id="top-themes-btn" class="icon-btn" title="Themes & Appearance (Ctrl+Shift+T)" aria-label="Themes">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+          </button>
+          <button id="top-settings-btn" class="icon-btn" title="Settings (Ctrl+,)" aria-label="Settings">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Workspace Body -->
+      <div class="workspace-body">
+        <!-- VIEW A: One-Time Google Cloud OAuth Setup Wizard -->
+        <section id="setup-view" class="center-screen hidden">
+          <div class="auth-card setup-card">
+            <div class="auth-card-header">
+              <img src="../assets/icon.png" alt="MailDesk" class="auth-logo" />
+              <div>
+                <h1>Connect MailDesk to Google</h1>
+                <p class="muted">One-time setup (~2 minutes). MailDesk signs in via your default Chrome/Edge browser using the official Gmail API — no "browser not secure" blocks.</p>
+              </div>
+            </div>
+
+            <ol class="setup-steps">
+              <li>
+                <strong>Create or pick a Google Cloud project</strong> and enable the <strong>Gmail API</strong>.
+                <div class="step-links">
+                  <button type="button" class="link-pill" data-external="https://console.cloud.google.com/apis/library/gmail.googleapis.com">Enable Gmail API &rarr;</button>
+                  <button type="button" class="link-pill" data-external="https://console.cloud.google.com/auth/overview">Google Auth Platform &rarr;</button>
+                </div>
+              </li>
+              <li>
+                Under <strong>Audience</strong>, add your Gmail address(es) under <strong>Test users</strong> (while in Testing mode, no Google verification is needed).
+              </li>
+              <li>
+                Under <strong>Clients &rarr; Create Client</strong>, choose <strong>Desktop app</strong>, then download the JSON file (or copy Client ID &amp; Secret).
+                <div class="step-links">
+                  <button type="button" class="link-pill" data-external="https://console.cloud.google.com/auth/clients">Create Desktop Client &rarr;</button>
+                </div>
+              </li>
+            </ol>
+
+            <div class="import-banner">
+              <button id="import-json-btn" type="button" class="btn btn-primary btn-lg">
+                Import Google credentials.json
+              </button>
+              <span class="muted">or enter your Client ID &amp; Secret manually below</span>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="setup-client-id">Google OAuth Client ID</label>
+                <input id="setup-client-id" type="text" placeholder="1234567890-xxxx.apps.googleusercontent.com" />
+              </div>
+              <div class="field">
+                <label for="setup-client-secret">Client Secret <span class="muted">(from Desktop client JSON)</span></label>
+                <input id="setup-client-secret" type="password" placeholder="GOCSPX-..." />
+              </div>
+            </div>
+
+            <div id="setup-error" class="error-banner hidden"></div>
+
+            <div class="card-footer">
+              <span class="muted-xs">Credentials are encrypted locally using Windows DPAPI.</span>
+              <button id="save-setup-btn" type="button" class="btn btn-primary">Save &amp; Continue</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW B: Account Sign-In Prompt -->
+        <section id="signin-view" class="center-screen hidden">
+          <div class="auth-card signin-card">
+            <div id="signin-account-badge" class="signin-avatar">PE</div>
+            <h1 id="signin-heading">Sign in to Personal</h1>
+            <p class="muted">
+              Clicking below opens your default Windows browser (Chrome or Edge) for official Google Sign-In with full phone 2FA &amp; Passkey support.
+            </p>
+
+            <button id="google-signin-btn" type="button" class="google-btn">
+              <svg viewBox="0 0 24 24" width="20" height="20">
+                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+              </svg>
+              <span>Sign in with Google</span>
+            </button>
+
+            <div id="signin-waiting" class="waiting-box hidden">
+              <div class="spinner"></div>
+              <div>
+                <strong>Waiting for Google Sign-In in your browser...</strong>
+                <div class="muted-xs">Approve on your phone if prompted, then MailDesk will open automatically.</div>
+              </div>
+              <button id="signin-cancel-btn" type="button" class="btn btn-secondary btn-sm">Cancel</button>
+            </div>
+
+            <div id="signin-error" class="error-banner hidden"></div>
+
+            <button id="reconfigure-oauth-link" type="button" class="text-link">
+              Edit Google OAuth Client ID / Credentials
+            </button>
+
+            <div class="legal-links">
+              <button type="button" class="text-link" data-external="https://jraltdinc.us/privacy.html">Privacy Policy</button>
+              <span class="muted-xs">&middot;</span>
+              <button type="button" class="text-link" data-external="https://jraltdinc.us/terms.html">Terms of Service</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW C: Full Gmail Client Interface -->
+        <div id="mail-view" class="mail-layout hidden">
+          <!-- Gmail Folder Sidebar -->
+          <aside class="gmail-nav">
+            <button id="compose-btn" class="compose-btn" title="Compose (C)">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              <span>Compose</span>
+            </button>
+
+            <nav class="folder-list" id="system-folders">
+              <button class="folder-item active" data-label="INBOX">
+                <span class="folder-icon">&#128229;</span>
+                <span class="folder-name">Inbox</span>
+                <span class="folder-count" id="count-INBOX"></span>
+              </button>
+              <button class="folder-item" data-label="STARRED">
+                <span class="folder-icon">&#9733;</span>
+                <span class="folder-name">Starred</span>
+                <span class="folder-count" id="count-STARRED"></span>
+              </button>
+              <button class="folder-item" data-label="SENT">
+                <span class="folder-icon">&#10148;</span>
+                <span class="folder-name">Sent</span>
+              </button>
+              <button class="folder-item" data-label="DRAFT">
+                <span class="folder-icon">&#128196;</span>
+                <span class="folder-name">Drafts</span>
+                <span class="folder-count" id="count-DRAFT"></span>
+              </button>
+              <button class="folder-item" data-label="ALL">
+                <span class="folder-icon">&#9993;</span>
+                <span class="folder-name">All Mail</span>
+              </button>
+              <button class="folder-item" data-label="SPAM">
+                <span class="folder-icon">&#9888;</span>
+                <span class="folder-name">Spam</span>
+                <span class="folder-count" id="count-SPAM"></span>
+              </button>
+              <button class="folder-item" data-label="TRASH">
+                <span class="folder-icon">&#128465;</span>
+                <span class="folder-name">Trash</span>
+              </button>
+            </nav>
+
+            <div id="custom-labels-section" class="labels-section hidden">
+              <div class="labels-heading">Labels</div>
+              <nav id="custom-labels-list" class="folder-list"></nav>
+            </div>
+          </aside>
+
+          <!-- Main Mail Surface (List OR Thread Reader) -->
+          <main class="mail-surface">
+            <!-- Thread List View -->
+            <div id="list-pane" class="list-pane">
+              <div class="list-toolbar">
+                <label class="checkbox-wrap" title="Select all">
+                  <input id="select-all-cb" type="checkbox" />
+                </label>
+
+                <div id="bulk-actions" class="bulk-actions hidden">
+                  <button id="bulk-archive-btn" class="toolbar-btn" title="Archive">Archive</button>
+                  <button id="bulk-delete-btn" class="toolbar-btn" title="Delete">Delete</button>
+                  <button id="bulk-read-btn" class="toolbar-btn" title="Mark as read">Mark Read</button>
+                  <button id="bulk-unread-btn" class="toolbar-btn" title="Mark as unread">Mark Unread</button>
+                </div>
+
+                <div id="list-title" class="list-title">Inbox</div>
+                <div class="flex-spacer"></div>
+                <span id="list-status" class="list-status"></span>
+              </div>
+
+              <!-- Gmail Category Tabs (Inbox only) -->
+              <div id="category-tabs" class="category-tabs">
+                <button class="cat-tab active" data-category="CATEGORY_PERSONAL">Primary</button>
+                <button class="cat-tab" data-category="CATEGORY_PROMOTIONS">Promotions</button>
+                <button class="cat-tab" data-category="CATEGORY_SOCIAL">Social</button>
+                <button class="cat-tab" data-category="CATEGORY_UPDATES">Updates</button>
+                <button class="cat-tab" data-category="">All Inbox</button>
+              </div>
+
+              <!-- Scrollable Thread List -->
+              <div id="thread-list" class="thread-list"></div>
+
+              <div id="load-more-wrap" class="load-more-wrap hidden">
+                <button id="load-more-btn" class="btn btn-secondary">Load more conversations</button>
+              </div>
+            </div>
+
+            <!-- Thread Reader View -->
+            <div id="thread-pane" class="thread-pane hidden">
+              <div class="thread-toolbar">
+                <button id="thread-back-btn" class="icon-btn" title="Back to list (Esc)">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                </button>
+                <button id="thread-archive-btn" class="toolbar-btn" title="Archive (E)">Archive</button>
+                <button id="thread-delete-btn" class="toolbar-btn" title="Move to Trash (#)">Delete</button>
+                <button id="thread-unread-btn" class="toolbar-btn" title="Mark as Unread">Mark Unread</button>
+                <button id="thread-star-btn" class="toolbar-btn" title="Star">Star</button>
+                <div class="flex-spacer"></div>
+                <button id="thread-reply-top-btn" class="btn btn-primary btn-sm">Reply</button>
+              </div>
+
+              <div id="thread-content" class="thread-content"></div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Bottom-Right Gmail Compose Window -->
+  <div id="compose-window" class="compose-window hidden">
+    <div id="compose-header" class="compose-header">
+      <span id="compose-title">New Message</span>
+      <div class="compose-header-btns">
+        <button id="compose-min-btn" type="button" class="compose-hdr-btn" title="Minimize">&minus;</button>
+        <button id="compose-close-btn" type="button" class="compose-hdr-btn" title="Close">&times;</button>
+      </div>
+    </div>
+    <div id="compose-body-wrap" class="compose-body-wrap">
+      <div class="compose-row">
+        <span class="compose-lbl">To</span>
+        <input id="compose-to" type="text" placeholder="recipient@example.com" />
+        <button id="toggle-cc-btn" type="button" class="compose-cc-toggle">Cc/Bcc</button>
+      </div>
+      <div id="compose-cc-row" class="compose-row hidden">
+        <span class="compose-lbl">Cc</span>
+        <input id="compose-cc" type="text" />
+      </div>
+      <div id="compose-bcc-row" class="compose-row hidden">
+        <span class="compose-lbl">Bcc</span>
+        <input id="compose-bcc" type="text" />
+      </div>
+      <div class="compose-row">
+        <span class="compose-lbl">Subject</span>
+        <input id="compose-subject" type="text" placeholder="Subject" />
+      </div>
+      <textarea id="compose-text" class="compose-textarea" placeholder="Write your message..."></textarea>
+      <div id="compose-attachments" class="compose-attachments hidden"></div>
+      <div class="compose-footer">
+        <button id="compose-send-btn" type="button" class="btn btn-primary">Send</button>
+        <button id="compose-attach-btn" type="button" class="icon-btn" title="Attach files">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+        </button>
+        <button id="compose-draft-btn" type="button" class="btn btn-secondary btn-sm">Save Draft</button>
+        <div class="flex-spacer"></div>
+        <button id="compose-discard-btn" type="button" class="icon-btn" title="Discard draft">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Backdrop (Add/Edit Account & Settings) -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <!-- Account Modal -->
+    <div id="account-modal" class="modal-box hidden">
+      <h2 id="account-modal-title">Add Gmail Account</h2>
+      <p class="muted">Give this account a label and color. After adding, sign in with Google in your browser.</p>
+      <div class="field">
+        <label for="modal-account-name">Account Label</label>
+        <input id="modal-account-name" type="text" maxlength="32" placeholder="e.g. Work, Personal, Side Project" />
+      </div>
+      <div class="field">
+        <label>Accent Color</label>
+        <div id="modal-color-grid" class="color-grid"></div>
+      </div>
+      <div class="modal-actions">
+        <button id="modal-account-delete" type="button" class="btn btn-danger hidden">Remove</button>
+        <div class="flex-spacer"></div>
+        <button id="modal-account-cancel" type="button" class="btn btn-secondary">Cancel</button>
+        <button id="modal-account-save" type="button" class="btn btn-primary">Save</button>
+      </div>
+    </div>
+
+    <!-- Settings & Themes Modal -->
+    <div id="settings-modal" class="modal-box settings-box hidden">
+      <div class="settings-modal-header">
+        <h2>MailDesk Settings</h2>
+        <div class="settings-tabs">
+          <button id="tab-themes-btn" type="button" class="settings-tab active" data-tab="themes">Themes &amp; Display</button>
+          <button id="tab-general-btn" type="button" class="settings-tab" data-tab="general">General</button>
+        </div>
+      </div>
+
+      <!-- Tab 1: Themes & Display -->
+      <div id="settings-tab-themes" class="settings-tab-panel">
+        <div class="theme-control-block">
+          <div class="theme-control-label">Color Mode</div>
+          <div id="mode-segmented" class="segmented-control">
+            <button type="button" class="seg-btn" data-mode="system">System</button>
+            <button type="button" class="seg-btn" data-mode="light">Light</button>
+            <button type="button" class="seg-btn" data-mode="dark">Dark</button>
+          </div>
+        </div>
+
+        <div class="theme-control-block">
+          <div class="theme-control-label">Theme Style</div>
+          <div id="theme-preset-grid" class="theme-preset-grid"></div>
+        </div>
+
+        <div class="theme-control-block">
+          <div class="theme-control-label">Accent Color</div>
+          <div id="accent-color-grid" class="accent-grid"></div>
+        </div>
+
+        <div class="theme-control-block">
+          <div class="theme-control-label">Inbox Density</div>
+          <div id="density-segmented" class="segmented-control">
+            <button type="button" class="seg-btn" data-density="compact">Compact</button>
+            <button type="button" class="seg-btn" data-density="comfortable">Default</button>
+            <button type="button" class="seg-btn" data-density="spacious">Spacious</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: General Settings -->
+      <div id="settings-tab-general" class="settings-tab-panel hidden">
+        <div class="settings-list">
+          <label class="toggle-row">
+            <div>
+              <div class="setting-title">Close to System Tray</div>
+              <div class="setting-desc">Keep MailDesk running in the tray when closing the window</div>
+            </div>
+            <input id="set-close-tray" type="checkbox" />
+          </label>
+
+          <label class="toggle-row">
+            <div>
+              <div class="setting-title">Start Minimized to Tray</div>
+              <div class="setting-desc">Launch quietly in the background tray</div>
+            </div>
+            <input id="set-start-min" type="checkbox" />
+          </label>
+
+          <label class="toggle-row">
+            <div>
+              <div class="setting-title">Desktop Notifications</div>
+              <div class="setting-desc">Show Windows notifications when new emails arrive</div>
+            </div>
+            <input id="set-notifications" type="checkbox" />
+          </label>
+
+          <label class="toggle-row">
+            <div>
+              <div class="setting-title">Unread Count Badges</div>
+              <div class="setting-desc">Display unread badges on the taskbar icon, tray, and sidebar</div>
+            </div>
+            <input id="set-badges" type="checkbox" />
+          </label>
+        </div>
+
+        <div class="oauth-settings-bar">
+          <div>
+            <div class="setting-title">Google OAuth Credentials</div>
+            <div id="settings-oauth-status" class="setting-desc">Not configured</div>
+          </div>
+          <button id="settings-edit-oauth-btn" type="button" class="btn btn-secondary btn-sm">Configure...</button>
+        </div>
+
+        <div class="legal-links">
+          <button type="button" class="text-link" data-external="https://jraltdinc.us">Website</button>
+          <span class="muted-xs">&middot;</span>
+          <button type="button" class="text-link" data-external="https://jraltdinc.us/privacy.html">Privacy Policy</button>
+          <span class="muted-xs">&middot;</span>
+          <button type="button" class="text-link" data-external="https://jraltdinc.us/terms.html">Terms of Service</button>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <div class="flex-spacer"></div>
+        <button id="settings-done-btn" type="button" class="btn btn-primary">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Snackbar -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Hidden canvas for Windows Taskbar unread overlay badge -->
+  <canvas id="badge-canvas" width="32" height="32" style="display:none;"></canvas>
+
+  <script src="app.js"></script>
+</body>
+</html>
