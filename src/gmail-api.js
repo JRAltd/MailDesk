@@ -20,6 +20,19 @@ function encodeBase64Url(input) {
   return buf.toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
+function decodeHtmlEntities(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&#(\d+);/g, (_m, dec) => String.fromCodePoint(parseInt(dec, 10)))
+    .replace(/&#x([0-9a-fA-F]+);/g, (_m, hex) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&');
+}
+
 function getHeader(headers, name) {
   if (!Array.isArray(headers)) return '';
   const target = name.toLowerCase();
@@ -376,7 +389,7 @@ class GmailClient {
           fromName: labelId === 'SENT' ? `To: ${parseAddress(toHeader).name || toHeader || 'Unknown'}` : (senderNames.join(', ') || sender.name || sender.email),
           fromEmail: sender.email,
           subject,
-          snippet: lastMsg.snippet || t.snippet || '',
+          snippet: decodeHtmlEntities(lastMsg.snippet || t.snippet || ''),
           internalDate,
           isUnread: allLabelIds.has('UNREAD'),
           isStarred: allLabelIds.has('STARRED'),
@@ -445,7 +458,7 @@ class GmailClient {
         messageIdHeader,
         referencesHeader,
         internalDate: Number(m.internalDate) || Date.now(),
-        snippet: m.snippet || '',
+        snippet: decodeHtmlEntities(m.snippet || ''),
         labelIds: m.labelIds || [],
         isUnread: (m.labelIds || []).includes('UNREAD'),
         isStarred: (m.labelIds || []).includes('STARRED'),
@@ -597,7 +610,7 @@ class GmailClient {
           threadId: detail.threadId,
           fromName: from.name || from.email || 'New Email',
           subject: getHeader(detail?.payload?.headers, 'Subject') || '(no subject)',
-          snippet: detail.snippet || '',
+          snippet: decodeHtmlEntities(detail.snippet || ''),
         };
       } catch {
         return null;
